@@ -1,21 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAFAFA;
+  --foreground: #1E1E1E;
+  --tomato: #D32F2F;
+  --tomato-dark: #B71C1C;
+  --cheese: #FFA000;
+  --cheese-light: #FFB300;
+  --charcoal: #1E1E1E;
+  --charcoal-light: #2C2C2C;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-tomato: var(--tomato);
+  --color-tomato-dark: var(--tomato-dark);
+  --color-cheese: var(--cheese);
+  --color-cheese-light: var(--cheese-light);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #121212;
+    --foreground: #EDEDED;
   }
 }
 
@@ -24,3 +36,82 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Veg / Non-Veg FSSAI Badge Styles */
+.badge-veg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #00802b;
+  border-radius: 2px;
+}
+.badge-veg::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #00802b;
+}
+
+.badge-nonveg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #b71c1c;
+  border-radius: 2px;
+}
+.badge-nonveg::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid #b71c1c;
+}
+
+/* Hide desktop nav on mobile, mobile nav on desktop */
+@media (max-width: 767px) {
+  .desktop-nav { display: none !important; }
+}
+@media (min-width: 768px) {
+  .mobile-nav { display: none !important; }
+}
+
+/* 80mm Thermal KOT & Reservation Pass Print Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #thermal-receipt,
+  #thermal-receipt * {
+    visibility: visible;
+  }
+  #thermal-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm !important;
+    max-width: 80mm !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    font-size: 11px !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  #printable-reservation-pass,
+  #printable-reservation-pass * {
+    visibility: visible;
+  }
+  #printable-reservation-pass {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+  }
+}
+
